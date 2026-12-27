@@ -3,17 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="A private two-person room for audio and video calls. Join with a secret code. No call history.">
-  <title>Private Call</title>
+  <meta name="theme-color" content="#ffd6e8">
+  <meta name="description" content="A cute and relaxing color sorting puzzle game.">
+  <title>Color Sort</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-v5.css">
 </head>
 <body>
   <div class="app">
-    <header class="topbar">
+
+    <section id="gameScreen" class="game-screen" aria-label="Color Sort puzzle game">
+      <div class="game-top">
+        <button id="settingsBtn" class="round-btn" type="button" aria-label="Settings">&#9881;</button>
+        <div class="game-title">&#129514; Color Sort</div>
+        <div class="coin-pill">&#129689; <span id="coinCount">64</span></div>
+      </div>
+      <div class="level-pill"><span>&#11088; Level <span id="levelNum">8</span></span><div class="level-bar"><div id="levelFill"></div></div></div>
+      <p id="gameMsg" class="game-msg">Tap a tube, then tap another tube to pour.</p>
+      <div class="game-board"><div id="tubeGrid" class="tube-grid"></div></div>
+      <div class="game-actions">
+        <button id="undoBtn" class="small-action" type="button"><span>&#8630;</span>Undo</button>
+        <button id="hintBtn" class="small-action" type="button"><span>&#128161;</span>Hint</button>
+        <button id="restartBtn" class="small-action" type="button"><span>&#8635;</span>Restart</button>
+      </div>
+      <button id="playBtn" class="play-btn" type="button">&#9654;&nbsp; Play</button>
+      <p class="game-foot">Sort every color into its own tube.</p>
+
+      <div id="settingsModal" class="settings-modal" hidden>
+        <div class="settings-card" role="dialog" aria-label="Game settings">
+          <div class="settings-head"><h2>Settings</h2><button id="closeSettingsBtn" class="round-btn" type="button" aria-label="Close settings">&times;</button></div>
+          <label class="setting-row"><span>Sound effects</span><input id="soundToggle" type="checkbox" checked></label>
+          <label class="setting-row"><span>Vibration</span><input id="vibrationToggle" type="checkbox" checked></label>
+          <label class="setting-row"><span>Difficulty</span>
+            <select id="difficultySelect"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+          </label>
+          <button id="newGameBtn" class="settings-btn" type="button">New game</button>
+          <div class="feedback-box">
+            <h3>Feedback</h3>
+            <p>Tell us what you think about the game.</p>
+            <textarea id="feedbackInput" rows="3" placeholder="Write your feedback..."></textarea>
+            <button id="sendFeedbackBtn" class="settings-btn pink" type="button">Send feedback</button>
+            <p id="feedbackThanks" class="feedback-thanks" hidden>Thank you for your feedback!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <header class="topbar" id="callHeader" hidden>
       <div class="brand">
         <img src="icon-192.png" alt="" class="brand-icon">
         <div>
@@ -24,7 +61,7 @@
       <button id="installBtn" class="install-btn" type="button" hidden>Install app</button>
     </header>
 
-    <main>
+    <main id="callMain" hidden>
       <section class="stage" aria-label="Call screen">
           <video id="remoteVideo" autoplay playsinline></video>
 
@@ -79,6 +116,7 @@
         </p>
 
         <button id="joinBtn" class="primary-btn" type="button">Join room</button>
+        <button id="backToGameBtn" class="text-btn" type="button">Back to game</button>
         <p class="hint">First person waits in the room. When the second person joins with the same code, the call becomes active automatically.</p>
 
         <div class="privacy-note">
@@ -100,6 +138,6 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
-  <script src="app-v4.js"></script>
+  <script src="app-v5.js"></script>
 </body>
 </html>

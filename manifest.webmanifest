@@ -1,6 +1,6 @@
 {
-  "background_color": "#07111f",
-  "description": "A private two-person room for audio and video calls. Join with a secret code. No call history.",
+  "background_color": "#e8fff5",
+  "description": "A cute and relaxing color sorting puzzle game.",
   "display": "standalone",
   "icons": [
     {
@@ -17,10 +17,10 @@
     }
   ],
   "id": ".",
-  "name": "Private Call",
+  "name": "Color Sort",
   "orientation": "portrait",
   "scope": ".",
-  "short_name": "Private Call",
+  "short_name": "Color Sort",
   "start_url": ".",
-  "theme_color": "#07111f"
+  "theme_color": "#ffd6e8"
 }
