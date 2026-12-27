@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="A private two-person room for audio and video calls. Join with a secret code. No call history.">
+  <title>Private Call</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon-192.png" alt="" class="brand-icon">
+        <div>
+          <h1>Private Call</h1>
+          <p>Your private room. No history.</p>
+        </div>
+      </div>
+      <button id="installBtn" class="install-btn" type="button" hidden>Install app</button>
+    </header>
+
+    <main>
+      <section class="stage" aria-label="Call screen">
+          <video id="remoteVideo" autoplay playsinline></video>
+
+          <div id="placeholder" class="placeholder">
+            <div class="avatar-ring"><span>P</span></div>
+            <h2 id="placeholderTitle">Your private room</h2>
+            <p id="placeholderText">No link to create. Just join with your secret code.</p>
+          </div>
+
+          <video id="localVideo" autoplay playsinline muted class="local-video mirror" hidden></video>
+
+          <div class="stage-top">
+            <span id="statusPill" class="pill">Not joined</span>
+            <span id="timerPill" class="pill" hidden>00:00</span>
+            <span id="qualityPill" class="pill" hidden>Checking quality…</span>
+          </div>
+
+          <div id="callControls" class="call-controls" hidden>
+            <button id="micBtn" class="control-btn" type="button" aria-label="Mute microphone">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
+              <span>Mic</span>
+            </button>
+            <button id="camBtn" class="control-btn" type="button" aria-label="Turn camera off">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"/></svg>
+              <span>Camera</span>
+            </button>
+            <button id="switchBtn" class="control-btn" type="button" aria-label="Switch camera">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3 1.4-1.4L21.8 8l-5.4 5.4L15 12l3-3H7V7Zm10 10H6l3 3-1.4 1.4L2.2 16l5.4-5.4L9 12l-3 3h11v2Z"/></svg>
+              <span>Switch</span>
+            </button>
+            <button id="endBtn" class="control-btn end-btn" type="button" aria-label="Leave room">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9c-1.6 0-3.22.25-4.75.72v3.1c0 .39-.23.74-.56.9C5.54 14.25 4.5 14.4 3.4 14.4c-.28 0-.55-.02-.82-.05A2 2 0 0 1 1 12.37c0-.34.08-.67.25-.96C2.72 8.9 4.9 7 7.5 7h9c2.6 0 4.78 1.9 6.25 4.41.17.29.25.62.25.96 0 1.1-.86 1.98-1.58 1.98-.27.03-.54.05-.82.05-1.1 0-2.14-.15-3.29-.68a1 1 0 0 1-.56-.9v-3.1C15.22 9.25 13.6 9 12 9Z" transform="rotate(135 12 12)"/></svg>
+              <span>Leave</span>
+            </button>
+        </div>
+      </section>
+
+      <section id="homePanel" class="panel">
+        <div class="mode-switch" role="group" aria-label="Call type">
+          <button id="videoModeBtn" class="mode-btn active" type="button">Video call</button>
+          <button id="audioModeBtn" class="mode-btn" type="button">Audio call</button>
+        </div>
+
+        <label class="field-label" for="secretCode">Secret code</label>
+        <div class="secret-row">
+          <input id="secretCode" type="password" autocomplete="off" autocapitalize="none"
+                 spellcheck="false" placeholder="Enter your shared secret code">
+          <button id="showCodeBtn" class="secondary-btn show-btn" type="button">Show</button>
+        </div>
+        <p class="hint left small-hint">
+          Both of you must enter the <strong>same code</strong>. Use at least 8 characters,
+          like <span class="example-code">blue-mango-27</span>. The code is not saved.
+        </p>
+
+        <button id="joinBtn" class="primary-btn" type="button">Join room</button>
+        <p class="hint">First person waits in the room. When the second person joins with the same code, the call becomes active automatically.</p>
+
+        <div class="privacy-note">
+          <strong>Private by design:</strong> no account, no contacts, no recording and no call history in this app.
+          Only the first two people with the secret code can enter; a third person is rejected.
+        </div>
+      </section>
+
+      <section id="roomPanel" class="panel" hidden>
+        <h2 id="roomPanelTitle">You are in the room</h2>
+        <p id="roomPanelText" class="hint left">
+          Waiting for your partner to join with the same secret code. Keep this page open.
+        </p>
+        <button id="leaveBtn" class="text-btn" type="button">Leave room</button>
+      </section>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
