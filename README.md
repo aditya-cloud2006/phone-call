@@ -32,8 +32,8 @@ So this is private, but no internet call can honestly promise "zero trace".
 
 1. Put this folder on an HTTPS website (see deployment below).
 2. Both people open the same HTTPS link once and install the PWA if they want.
-3. Decide one shared secret code together (at least 8 characters, for
-   example `blue-mango-27`). Do not use a short PIN; it can be guessed.
+3. Decide one shared secret code together. A longer code is safer than a
+   short PIN, which can be guessed. The code is never shown on the page.
 4. Both people open the app, tap **Join room**, and enter the same code.
 5. The first person waits in the room. When the second person joins, the
    call becomes active automatically.

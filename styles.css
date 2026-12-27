@@ -143,9 +143,7 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(34,199,169
 [hidden] { display: none !important; }
 .secret-row { display: flex; gap: 10px; }
 .secret-row input { flex: 1; min-width: 0; }
-.show-btn { border-radius: 14px; padding: 0 18px; }
 .small-hint { margin: 10px 2px 16px; font-size: 14px; }
-.example-code { color: var(--text); font-weight: 800; }
 @media (min-width: 720px) {
   .app { padding-top: 28px; }
   .stage { aspect-ratio: 16 / 11; }

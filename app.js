@@ -52,7 +52,7 @@ const el = {};
   "placeholderTitle", "placeholderText", "statusPill", "timerPill",
   "qualityPill", "callControls", "micBtn", "camBtn", "switchBtn", "endBtn",
   "homePanel", "roomPanel", "roomPanelTitle", "roomPanelText",
-  "videoModeBtn", "audioModeBtn", "secretCode", "showCodeBtn", "joinBtn",
+  "videoModeBtn", "audioModeBtn", "secretCode", "joinBtn",
   "leaveBtn", "message"
 ].forEach((id) => { el[id] = document.getElementById(id); });
 
@@ -103,7 +103,6 @@ function setJoinBusy(busy) {
   el.videoModeBtn.disabled = busy;
   el.audioModeBtn.disabled = busy;
   el.secretCode.disabled = busy;
-  el.showCodeBtn.disabled = busy;
 }
 
 async function roomIdFromSecretCode(secretCode) {
@@ -301,8 +300,8 @@ function joinAsSecondPerson() {
 async function joinRoom() {
   if (inRoom || joining) return;
   const secretCode = el.secretCode.value.trim();
-  if (secretCode.length < 8) {
-    setMessage("Secret code kam se kam 8 characters ka rakho, jaise blue-mango-27. Chhota code koi guess kar sakta hai.", true);
+  if (secretCode.length < 4) {
+    setMessage("Apna secret code dalo, phir Join room dabao.", true);
     el.secretCode.focus();
     return;
   }
@@ -528,7 +527,6 @@ function cleanupAll() {
   el.homePanel.hidden = false;
   el.secretCode.value = "";
   el.secretCode.type = "password";
-  el.showCodeBtn.textContent = "Show";
   setJoinBusy(false);
 }
 
@@ -555,11 +553,6 @@ el.audioModeBtn.addEventListener("click", () => setMode("audio"));
 el.joinBtn.addEventListener("click", joinRoom);
 el.secretCode.addEventListener("keydown", (event) => {
   if (event.key === "Enter") joinRoom();
-});
-el.showCodeBtn.addEventListener("click", () => {
-  const showing = el.secretCode.type === "text";
-  el.secretCode.type = showing ? "password" : "text";
-  el.showCodeBtn.textContent = showing ? "Show" : "Hide";
 });
 el.leaveBtn.addEventListener("click", () => leaveRoom());
 el.endBtn.addEventListener("click", () => leaveRoom());
