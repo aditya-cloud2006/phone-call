@@ -1,12 +1,12 @@
 // Private Call service worker.
 // It caches only the app files so the PWA can install and open quickly.
 // It never caches calls, audio, video, room codes, or call history.
-const CACHE_NAME = "private-call-v9";
+const CACHE_NAME = "private-call-v10";
 const APP_FILES = [
   ".",
   "index.html",
-  "styles-v9.css",
-  "app-v9.js",
+  "styles-v10.css",
+  "app-v10.js",
   "manifest.webmanifest",
   "icon-v6.svg"
 ];
