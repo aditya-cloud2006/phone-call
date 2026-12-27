@@ -1,12 +1,12 @@
 // Private Call service worker.
 // It caches only the app files so the PWA can install and open quickly.
 // It never caches calls, audio, video, room codes, or call history.
-const CACHE_NAME = "private-call-v3";
+const CACHE_NAME = "private-call-v4";
 const APP_FILES = [
   ".",
   "index.html",
   "styles.css",
-  "app.js",
+  "app-v4.js",
   "manifest.webmanifest",
   "icon-192.png",
   "icon-512.png"
@@ -44,7 +44,14 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Network first so updates reach the phone immediately; cache is only a fallback.
   event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then((cached) => cached || fetch(request))
+    fetch(request)
+      .then((response) => {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        return response;
+      })
+      .catch(() => caches.match(request, { ignoreSearch: true }))
   );
 });
